@@ -68,4 +68,5 @@ models/*.keras
 *.tar.gz
 
 # Temporary local utility scripts
-make_demo_zip.py
+make_demo_files.py
+demo_files/*

@@ -2,7 +2,7 @@
 
 Binary image classifier (NORMAL vs PNEUMONIA) with an API, UI, bulk-upload retraining, Docker scaling and a Locust flood test.
 
-- **Video demo (YouTube):** _add link_
+- **Video demo (YouTube):** [Demo Video](https://youtu.be/HYkiCuAdrFQ)
 - **Live URL:** [http://13.60.196.126:8501](http://13.60.196.126:8501) (UI) | [http://13.60.196.126:8080/docs](http://13.60.196.126:8080/docs) (API Docs)
 - **GitHub:** [https://github.com/Tiffany-eng/pneumonia-mlops](https://github.com/Tiffany-eng/pneumonia-mlops)
 
