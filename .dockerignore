@@ -1,0 +1,9 @@
+data/train
+data/uploads
+.git
+.venv
+venv
+__pycache__
+notebook
+locust
+

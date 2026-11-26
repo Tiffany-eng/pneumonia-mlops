@@ -36,3 +36,36 @@ Thumbs.db
 .pytest_cache/
 .coverage
 htmlcov/
+
+# AI Agent files
+.agents/
+
+# Locust performance testing outputs
+results_*
+locust/results_*
+
+# SQLite databases & runtime data
+db/*.db
+db/*.sqlite
+db/*.sqlite3
+!db/.gitkeep
+
+# Dataset directories (downloaded scans & bulk uploads; keep directory structure)
+data/train/*
+!data/train/.gitkeep
+data/test/*
+!data/test/.gitkeep
+data/uploads/*
+!data/uploads/.gitkeep
+
+# Model checkpoints & exports
+models/candidate.h5
+models/previous_model.h5
+models/best_model.h5
+models/*.onnx
+models/*.keras
+*.zip
+*.tar.gz
+
+# Temporary local utility scripts
+make_demo_zip.py

@@ -20,7 +20,8 @@ Terraform creates the security group and the EC2 instance, installs Docker and c
 1. Create an Ubuntu 22.04 VM (Azure: student credits, GCP: free-trial credit). Open ports 22, 8080, 8501.
 2. SSH in and install Docker:
    ```bash
-   sudo apt-get update && sudo apt-get install -y docker.io docker-compose-v2 git unzip python3-pip
+   sudo apt-get update && sudo apt-get install -y git unzip python3-pip
+   curl -fsSL https://get.docker.com | sudo sh
    sudo systemctl enable --now docker
    git clone <your-github-url> app
    ```

@@ -81,12 +81,14 @@ python locust/summarize.py results_1 results_2 results_4   # prints the table be
 ```
 For the "1000 requests at once" case also run `-u 1000 -r 100 -t 2m`. If failures appear, report where the system starts to break.
 
-| API containers | Users | Requests/s | Median latency (ms) | 95th pct (ms) | Failures |
-|---|---|---|---|---|---|
-| 1 | 100 | _fill_ | _fill_ | _fill_ | _fill_ |
-| 2 | 100 | _fill_ | _fill_ | _fill_ | _fill_ |
-| 4 | 100 | _fill_ | _fill_ | _fill_ | _fill_ |
-| 4 | 1000 | _fill_ | _fill_ | _fill_ | _fill_ |
+| API containers | Users | Total Requests | Failures | Requests/s | Median latency (ms) | Avg latency (ms) | 95th pct (ms) |
+|---|---|---|---|---|---|---|---|
+| 1 | 100 | 1,983 | 0 (0.00%) | 16.6 | 5,500 | 5,327 | 6,200 |
+| 2 | 100 | 3,257 | 0 (0.00%) | 28.3 | 3,100 | 3,056 | 4,700 |
+| 4 | 100 | 4,097 | 0 (0.00%) | 34.4 | 2,400 | 2,466 | 5,400 |
+| 4 | 1000 | 80,644 | 78,299 (97.10%) | 675.7 | 35* | 1,071 | 4,900 |
+
+Scaling from 1 to 4 API containers improved throughput by more than 2x (from 16.6 to 34.4 req/s) and reduced median response latency from 5,500 ms down to 2,400 ms with zero failures under 100 concurrent users. Because all Docker replicas run locally on a single host sharing the same CPU cores, the performance gain naturally tapers between 2 and 4 containers due to CPU contention during deep-learning inference. Under the 1,000-user flood test, the single-machine system reached its breaking point around ~60–70 req/s, causing connection queue saturation and dropped socket handshakes (`RemoteDisconnected`) as traffic exceeded local hardware capacity (*the 35 ms median reflects fast connection drops).
 
 ## Cloud deployment
 See [DEPLOYMENT.md](DEPLOYMENT.md) (VM + docker compose, Terraform for AWS).

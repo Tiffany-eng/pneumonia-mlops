@@ -7,6 +7,7 @@ from typing import List
 
 from fastapi import BackgroundTasks, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.concurrency import run_in_threadpool
 
 from src import database as db
 from src.insights import compute_insights
@@ -77,7 +78,7 @@ async def predict(file: UploadFile = File(...)):
         raise HTTPException(400, "Upload a valid JPG/PNG chest X-ray under 10 MB")
     _require_model()
     STATS["predictions"] += 1
-    return classifier.predict(data)
+    return await run_in_threadpool(classifier.predict, data)
 
 
 @app.post("/predict/batch")
@@ -93,7 +94,7 @@ async def predict_batch(files: List[UploadFile] = File(...)):
             raise HTTPException(400, f"{f.filename} is not a valid JPG/PNG under 10 MB")
         names.append(f.filename)
         images.append(data)
-    results = classifier.predict_batch(images)
+    results = await run_in_threadpool(classifier.predict_batch, images)
     STATS["predictions"] += len(images)
     return {"count": len(results),
             "results": [{"filename": n, **r} for n, r in zip(names, results)]}

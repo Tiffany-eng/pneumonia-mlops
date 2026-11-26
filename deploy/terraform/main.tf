@@ -64,7 +64,8 @@ resource "aws_instance" "app" {
   user_data = <<-EOT
     #!/bin/bash
     apt-get update -y
-    apt-get install -y docker.io docker-compose-v2 git unzip python3-pip
+    apt-get install -y git unzip python3-pip curl
+    curl -fsSL https://get.docker.com | sh
     systemctl enable --now docker
     cd /home/ubuntu
     git clone ${var.repo_url} app
